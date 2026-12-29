@@ -21,7 +21,7 @@ jobs:
             base64 -d OpenDiveAgent.b64.txt > OpenDiveAgent.zip
           fi
           if [ -f OpenDiveAgent.zip ]; then
-            unzip -o -x ".github/*" OpenDiveAgent.zip
+            unzip -o OpenDiveAgent.zip -x ".github/*"
           fi
 
       - name: Set up JDK 17
