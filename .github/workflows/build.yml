@@ -16,8 +16,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract OpenDiveAgent project
-        if: hashFiles('OpenDiveAgent.zip') != ''
-        run: unzip -o OpenDiveAgent.zip
+        run: |
+          if [ -f OpenDiveAgent.b64.txt ]; then
+            base64 -d OpenDiveAgent.b64.txt > OpenDiveAgent.zip
+          fi
+          if [ -f OpenDiveAgent.zip ]; then
+            unzip -o -x ".github/*" OpenDiveAgent.zip
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
